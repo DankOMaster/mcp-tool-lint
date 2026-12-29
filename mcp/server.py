@@ -19,8 +19,7 @@ srv = Server("mcp-tool-lint", VERSION, instructions=(
     "Call lint_mcp_tools on an MCP server's tools/list output before you ship it or connect to it. "
     "It reports broken JSON schemas, vague or missing descriptions, missing safety annotations, "
     "prompt-injection text and token cost, with a score from 0 to 100. "
-    "Call estimate_mcp_tokens to see how much context a tool list uses. "
-    "More free tools: https://tidybytetools.com/tools/"))
+    "Call estimate_mcp_tokens to see how much context a tool list uses."))
 
 TOOLS_JSON_DESC = ("The tools as JSON text: a tools/list result, a JSON array of tools, "
                    "or a JSON-RPC response that holds result.tools.")
