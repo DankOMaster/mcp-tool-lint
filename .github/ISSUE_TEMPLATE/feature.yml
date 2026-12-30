@@ -1,0 +1,17 @@
+name: Idea
+description: Ask for a new feature or lint rule
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What do you want to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help?
+      description: An example tool definition helps a lot.
+    validations:
+      required: false
