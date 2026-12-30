@@ -1,4 +1,4 @@
-# mcp-tool-lint
+# mcp-tool-lint: linter for MCP tool definitions and JSON schemas
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tidybytetools-mcp-tool-lint-b4f92c21/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tidybytetools-mcp-tool-lint-b4f92c21)
 
@@ -14,6 +14,8 @@ Made by [Tidy Byte Tools](https://tidybytetools.com). More free tools: [tidybyte
 
 [![ci](https://github.com/tidybytetools/mcp-tool-lint/actions/workflows/ci.yml/badge.svg)](https://github.com/tidybytetools/mcp-tool-lint/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/tidybytetools/mcp-tool-lint/blob/main/LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/mcp-tool-lint)](https://pypi.org/project/mcp-tool-lint/)
+[![Downloads](https://img.shields.io/pypi/dm/mcp-tool-lint)](https://pypi.org/project/mcp-tool-lint/)
 
 ## Try it free in your browser & Open Dataset
 
@@ -22,6 +24,15 @@ Made by [Tidy Byte Tools](https://tidybytetools.com). More free tools: [tidybyte
 - **Full report:** [Official MCP Registry schema audit 2027](https://tidybytetools.com/guides/official-mcp-registry-schema-audit-2027/) explains the findings and how to fix the most common problems.
 
 ## Install / Quick Start
+
+**Quickstart (about 10 seconds):** install, then lint a small tool list piped in on stdin:
+
+```bash
+pip install mcp-tool-lint
+echo '{"tools":[{"name":"get weather","description":"Gets weather."}]}' | mcp-tool-lint -
+```
+
+That tool has a space in its name, so the linter reports it. If you cloned this repo, `mcp-tool-lint examples/bad-tools.json` lints a longer sample; the real output of that run is under "Lint a JSON file" below. To try it without installing, paste a tool list into the [browser linter](https://tidybytetools.com/tools/mcp-lint/).
 
 Install from [PyPI](https://pypi.org/project/mcp-tool-lint/):
 
@@ -52,7 +63,7 @@ echo '{"tools":[{"name":"get_weather","description":"Get the current weather for
 Exact output (exit code 0):
 
 ```text
-mcp-tool-lint 1.1.1  |  stdin
+mcp-tool-lint 1.1.2  |  stdin
 
 No problems found.
 
@@ -89,7 +100,7 @@ mcp-tool-lint examples/bad-tools.json
 ```
 
 ```text
-mcp-tool-lint 1.1.1  |  examples/bad-tools.json
+mcp-tool-lint 1.1.2  |  examples/bad-tools.json
 
 Errors (10)
   MTL001  (tool #4): tool #4 has no name
@@ -135,7 +146,7 @@ mcp-tool-lint examples/good-tools.json
 ```
 
 ```text
-mcp-tool-lint 1.1.1  |  examples/good-tools.json
+mcp-tool-lint 1.1.2  |  examples/good-tools.json
 
 No problems found.
 
@@ -153,7 +164,7 @@ mcp-tool-lint --cmd "python3 mcp/server.py"
 ```
 
 ```text
-mcp-tool-lint 1.1.1  |  cmd: python3 mcp/server.py
+mcp-tool-lint 1.1.2  |  cmd: python3 mcp/server.py
 
 No problems found.
 
@@ -325,6 +336,47 @@ python3 -m pytest -q tests
 # or, without pytest:
 python3 -m unittest discover -s tests
 ```
+
+## How it compares to other MCP tools
+
+| | mcp-tool-lint | [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | [mcp-doctor](https://github.com/vishalhabib99/mcp-doctor) | [mcp-assert](https://github.com/blackwell-systems/mcp-assert) |
+|---|---|---|---|---|
+| Main job | Lint the tool definitions an MCP server gives out | Inspect and call a running MCP server by hand or by script | Find and repair MCP servers that fail to start in AI apps, plus lint and test servers | Lint, test and fuzz MCP servers over stdio, SSE or HTTP |
+| Checks tool names, descriptions and input schemas | yes, 30 rules | shows them, does not lint them | yes | yes, 14 lint rules |
+| Flags prompt-injection text in tool descriptions | yes | no | not checked here | not checked here |
+| Estimates the tokens a tool list uses | yes | no | not checked here | not checked here |
+| SARIF output for GitHub Code Scanning | yes | no | not checked here | not checked here |
+| Calls tools and shows their results | no | yes | yes, as part of testing | yes |
+| Finds servers that crash on start in your AI app configs | no | no | yes | no |
+| Install | pip, Homebrew or uvx; Python standard library only | npx (Node.js) | uvx (Python) | single binary |
+
+"Not checked here" means we did not confirm that feature either way. Use MCP Inspector when you want to try a server's tools yourself, and mcp-doctor when a server will not start. mcp-tool-lint is for checking the tool list itself before users or AI models see it.
+
+## Use it hosted / no install
+
+- **Free web tool, no install:** [MCP Tool Linter and Token Estimator on tidybytetools.com](https://tidybytetools.com/tools/mcp-lint/). Paste a tool list and it runs in your browser.
+- **Browser linter on Hugging Face:** [MCP Tool Lint Space](https://huggingface.co/spaces/tidybytetools/mcp-tool-lint) runs the same 30 rules.
+- **Local and free:** this package, on your own computer. There is no hosted Apify actor for mcp-tool-lint.
+
+## FAQ
+
+**What does mcp-tool-lint check?**
+The tool list an MCP server gives out (`tools/list`). Its 30 rules cover bad or duplicate tool names, broken JSON schemas, missing or vague descriptions and parameters, missing safety annotations, prompt-injection text, and token budgets. Each run gets a score from 0 to 100.
+
+**Do I need to install anything else?**
+No. It uses only the Python standard library and needs Python 3.10 or newer.
+
+**Can it lint a running server?**
+Yes, a local stdio MCP server, with `--cmd`. You can also lint a saved JSON file or pipe JSON in on stdin.
+
+**Can I use it in CI?**
+Yes. It exits with a non-zero code when it finds errors, and `--format sarif` writes SARIF for GitHub Code Scanning. See "Use it in GitHub Actions".
+
+**Does it send my tool definitions anywhere?**
+No. It runs on your computer. The browser versions run in your browser.
+
+**Is it an MCP server itself?**
+Yes. AI apps such as Claude Code and Cursor can call it to lint tool lists. See "Use it as an MCP server".
 
 ## License
 

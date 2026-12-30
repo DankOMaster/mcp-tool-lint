@@ -8,7 +8,7 @@
     "source": "github"
   },
   "websiteUrl": "https://tidybytetools.com/tools/mcp-lint/",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "icons": [
     {
       "src": "https://tidybytetools.com/assets/img/mark-512.png",
@@ -21,8 +21,8 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/tidybytetools/mcp-tool-lint/releases/download/v1.1.1/mcp-tool-lint-1.1.1.mcpb",
-      "fileSha256": "6a8d58146d992afbfa96b9d85e1977252b5bd88369f20ca639a17bd9c472a862",
+      "identifier": "https://github.com/tidybytetools/mcp-tool-lint/releases/download/v1.1.2/mcp-tool-lint-1.1.2.mcpb",
+      "fileSha256": "39bac770452731b45849d670667c43bf50f013236407ffd6202b1cb4069f15a6",
       "transport": {
         "type": "stdio"
       }

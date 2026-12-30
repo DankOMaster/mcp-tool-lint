@@ -2,6 +2,13 @@
 
 All notable changes to mcp-tool-lint are listed here.
 
+## 1.1.2 - 2026-12-29
+
+Docs:
+
+- README: search-phrase title, PyPI version and downloads badges, a 10-second quickstart, a comparison with MCP Inspector, mcp-doctor and mcp-assert, a "Use it hosted / no install" section linking the free browser linters, and an FAQ.
+- PyPI metadata: added the Hugging Face browser linter as a project URL, more keywords, and Python 3.14, testing, developer audience and console classifiers. No code changes.
+
 ## 1.1.1 - 2026-12-23
 
 Fixed:
